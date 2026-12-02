@@ -1,4 +1,4 @@
-# Supply Chain & Operations Analysis
+ Supply Chain & Operations Analysis
 
 An end-to-end analysis of delivery performance and profitability on 180K+ order lines, using Python, SQL Server and Power BI.
 
