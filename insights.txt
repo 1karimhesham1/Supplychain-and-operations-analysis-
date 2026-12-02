@@ -1,0 +1,58 @@
+Dataset & Scope
+180,519 order lines, 65,752 orders, 20,652 customers (Jan 2015 – Jan 2018).
+Canceled shipments (7,754 lines, 2,855 orders) were excluded from delivery and profitability analysis, leaving 62,897 shipped orders and 172,765 line items.
+Delivery metrics are calculated at the order level; profitability and loss metrics at the line-item level.
+
+
+1. Delivery Performance
+
+Overall: 57.31% of shipped orders were delivered late (36,048 of 62,897).
+
+By shipping mode:
+
+Shipping mode	Shipped orders	Late orders	Late rate
+First Class	9,602	9,602	100%
+Second Class	12,256	9,803	79.99%
+Same Day	3,407	1,648	48.37%
+Standard Class	37,632	14,995	39.85%
+First Class and Second Class are about 35% of shipped orders but account for about 54% of all late orders.
+The driver is the gap between the promised and actual delivery window. First Class promises 1 day, and every order takes exactly 2. Second Class promises 2 days, and actual time is spread evenly from 2 to 6 days. Standard Class promises 4 days, with actual time from 2 to 6 days.
+What-if: if Second Class promised 4 days instead of 2, late orders would fall from 9,803 (79.99%) to 4,908 (40.05%). This is a calculation on historical data, not an experiment.
+
+By market: after controlling for shipping mode, late rates are nearly identical across the five markets (within about 1 percentage point for Second Class and Standard Class, and 100% everywhere for First Class). Geography does not explain lateness. Same Day varies more (45.6% to 50.8%), but its per-market samples are small.
+
+Over time: the monthly late rate stays between 55.0% and 59.9% over 37 months, with no trend and no clear seasonality. Order volume rose about 20% from October 2017 without any change in the late rate.
+
+2. Delivery and Profit
+Late orders earn less than on-time orders within the same shipping mode:
+Shipping mode	Avg profit per order (on-time)	Avg profit per order (late)	Margin (on-time)	Margin (late)
+Same Day	                   $62.48	                                      $51.14                     	12.50%	                                       10.71%
+Second Class	                   $64.54	                                 $57.59	                12.74%	                                        11.48%
+Standard Class	                   $61.76	                                 $58.33	                12.22%	                                        11.64%
+First Class has no on-time orders, so it cannot be compared.
+Discount rate is almost the same for late and on-time orders (about 10.1% to 10.2% of sales), and average order revenue is similar ($501.62 vs $505.13), so neither explains the gap.
+A rough upper-bound estimate of the profit gap is about $138K, roughly 3.6% of total profit. This is a correlation and not proof that delay causes lower profit.
+
+
+3. Profitability and Losses
+Net profit on shipped line items: $3.81M ($7.51M gains minus $3.71M losses).
+32,295 of 172,765 line items (18.69%) are loss-making, and total losses equal about 49% of total gains.
+Loss frequency is uniform. The share of loss-making items is about 18% to 19% across all large categories, across every discount band (including 18.57% with no discount at all), and across customer segment, market, payment type, quantity and shipping mode (all between 18.2% and 18.9%).
+Loss dollars are concentrated. 10 products out of about 118 account for 90.35% of total losses and 86.9% of line items. The largest, the Field & Stream Gun Fire Safe, alone accounts for 18.69% ($693K).
+Concentration comes from sales volume and price, not from worse loss frequency. Higher-priced products (gun safe, bike, laptop) have a larger share of losses than of line items, because each loss-making item costs more.
+Discounts reduce profit per item (from $26.41 with no discount to about $19.65 at 16% and above) but do not change how often an item loses money.
+
+
+4. Recommendations (hypotheses to test, not proven causes)
+Review the promised delivery windows for First Class and Second Class, since lateness is driven by the promise rather than by performance.
+Prioritize the top loss-making, high-priced products when investigating pricing or cost, since they carry most of the dollar losses.
+Collect cost data. The dataset has no cost column, so the reason items lose money cannot be determined from it.
+
+
+5. Data Quality Notes
+Actual shipping days are almost uniformly distributed (2 to 6 days), which suggests the dataset may be simulated.
+From October 2017, order volume jumped about 20%, and 99% of customers in that period had not ordered before. The cause is unknown, so customer-level analysis (repeat rate, retention) was avoided.
+Sensitive columns (names, email, password, street) were removed.
+Duplicate columns were found: sales_per_customer equals order_item_total, and benefit_per_order equals order_profit_per_order.
+Some category names had trailing spaces.
+Late-delivery status is constant within each order, which made order-level aggregation safe.
