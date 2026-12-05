@@ -122,11 +122,11 @@ The Power BI report contains three interactive pages designed to monitor deliver
 
 ### Delivery Performance
 
-![Delivery Performance Dashboard](images/delivery_performance.png)
+![Delivery Performance Dashboard](Dashboard%20as%20images/2.png)
 
 ### Profitability & Losses
 
-![Profitability and Losses Dashboard](images/profitability_losses.png)
+![Profitability and Losses Dashboard](Dashboard%20as%20images/3.png)
 
 ## Methods & Technical Implementation
 
