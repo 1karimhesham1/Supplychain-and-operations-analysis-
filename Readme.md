@@ -118,7 +118,7 @@ The Power BI report contains three interactive pages designed to monitor deliver
 
 ### Executive Summary
 
-![Executive Summary Dashboard](images/executive_summary.png)
+![Executive Summary Dashboard](C:\Users\Seifm\Downloads\Supply chain and operations analysis project\Dashboard as images/1.png)
 
 ### Delivery Performance
 
